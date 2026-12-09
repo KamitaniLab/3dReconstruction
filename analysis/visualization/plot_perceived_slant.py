@@ -100,7 +100,8 @@ def plot_slopes(slopes):
                           label=lab) for _, _, c, m, lab in marks]
     fig.legend(handles=handles, loc="lower center", ncol=3, frameon=False, fontsize=9,
                bbox_to_anchor=(0.5, -0.06))
-    fig.suptitle("Analysis 1: slopes of the mixed models (Whole VC; 4 subjects; 95% CI by Kenward–Roger)",
+    n_subj = int(slopes.n_subjects.max())
+    fig.suptitle(f"Analysis 1: slopes of the mixed models (Whole VC; {n_subj} subjects; 95% CI by Kenward–Roger)",
                  fontsize=11, color=TEXT)
     save(fig, "analysis1_slopes.png")
 
@@ -181,7 +182,7 @@ def plot_rc(rc):
                 ax.set_xlabel("Nominal slant (deg)", fontsize=9, color=TEXT)
     h, l = axes[0, 0].get_legend_handles_labels()
     fig.legend(h, l, loc="lower center", ncol=2, frameon=False, fontsize=9, bbox_to_anchor=(0.5, -0.02))
-    fig.suptitle("Analysis 2: between-subject correlation r_c per condition (Whole VC; 4 subjects; "
+    fig.suptitle(f"Analysis 2: between-subject correlation r_c per condition (Whole VC; {int(rc.n_subjects.max())} subjects; "
                  "dotted: mean over the object's conditions)", fontsize=11, color=TEXT)
     save(fig, "analysis2_rc.png")
 
@@ -213,7 +214,8 @@ def plot_permutation(summary):
     ax.plot([], [], "o", color=NULL_COLOR, label=f"relabeled subjects ({n - 1} of {n} permutations)")
     ax.plot([], [], "D", color=TEXT, label="true pairing")
     ax.legend(frameon=False, fontsize=8, loc="upper left", bbox_to_anchor=(0, -0.15), ncol=2)
-    ax.set_title("Analysis 2: permutation test (Whole VC; 4 subjects, min p = 1/24)", fontsize=11, color=TEXT)
+    n_subj = len(summary.subjects.iloc[0].split())
+    ax.set_title(f"Analysis 2: permutation test (Whole VC; {n_subj} subjects, min p = 1/{n})", fontsize=11, color=TEXT)
     save(fig, "analysis2_permutation.png")
 
 
