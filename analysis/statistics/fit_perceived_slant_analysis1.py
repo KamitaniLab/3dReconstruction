@@ -79,7 +79,8 @@ def joined(pred: pd.DataFrame, perc: pd.DataFrame, *, incl60: bool, curved: bool
 
 
 def fit_slope(d: pd.DataFrame, x: str, y: str, model_name: str) -> dict:
-    """y ~ x + (x | subject) with KR; slope in original units (deg/deg) with 95% CI."""
+    """y ~ x + (x | subject) with KR; slope in original units (deg/deg) with 95% CI, and the fixed
+    intercept in deg (for drawing the fitted line)."""
     df = pd.DataFrame({"subject": d["subject"].astype(str).to_numpy(),
                        "x": d[f"{x}_deg"].to_numpy(float), "y": d[f"{y}_deg"].to_numpy(float)})
     sd_x, sd_y = df["x"].std(ddof=0), df["y"].std(ddof=0)
@@ -99,8 +100,13 @@ def fit_slope(d: pd.DataFrame, x: str, y: str, model_name: str) -> dict:
                                one_sided=">")
     callbacks.consolewrite_warnerror = saved
     t = tr.iloc[0]
+    intercept_z = float(ro.r(f"unname(lme4::fixef({model_name})[1])")[0])
+    mean_x, mean_y = df["x"].mean(), df["y"].mean()
     row.update({"slope": t["slope_orig"], "ci_low": t["lower.CL_orig"], "ci_high": t["upper.CL_orig"],
                 "slope_z": t["slope_z"], "df": t.get("df", np.nan),
+                # fixed intercept, back to deg: y = mean_y + sd_y * (a_z + b_z * (x - mean_x) / sd_x)
+                "intercept_z": intercept_z, "mean_x": mean_x, "mean_y": mean_y,
+                "intercept": mean_y + sd_y * intercept_z - t["slope_orig"] * mean_x,
                 "singular": bool(ro.r(f"lme4::isSingular({model_name})")[0]),
                 "r_warnings": " ".join(" ".join(r_msgs).split())})
     return row
