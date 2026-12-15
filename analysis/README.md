@@ -82,11 +82,17 @@ the reference ROI.
 
 ### Rendered-vs-RDS Reconstruction LMM
 
-Fit the reconstruction-identification LMMs comparing rendered-image and RDS
-test stimuli:
+Run [reconstruction evaluation](#evaluation) with the same configuration first
+to generate the rendered-image and RDS Chamfer distance matrices under
+`outputs/evaluation/reconstruction/`.
+
+From `analysis/`, use the [Docker environment](#docker) to fit the
+reconstruction-identification LMMs. The command runs both the frequentist and
+Bayesian backends by default. The script loads its R dependencies at startup,
+including for Bayesian-only runs.
 
 ```bash
-uv run statistics/fit_lmm_rendered-vs-RDS.py --config configs/atlasnet.yaml
+./scripts/docker_shell.sh python statistics/fit_lmm_rendered-vs-RDS.py --config configs/atlasnet.yaml
 ```
 
 This script computes object-identification accuracy from the reconstruction
@@ -100,11 +106,11 @@ the baseline. The implementation stores this factor in the `dataset` column.
 The Whole-VC stimulus effect is reported in the whole-VC summary tables, and
 the regional inference is the ROI x stimulus interaction relative to early VC.
 
-Run a specific backend:
+Use `--backend` to run one backend.
 
 ```bash
-uv run statistics/fit_lmm_rendered-vs-RDS.py --backend frequentist
-uv run statistics/fit_lmm_rendered-vs-RDS.py --backend bayesian
+./scripts/docker_shell.sh python statistics/fit_lmm_rendered-vs-RDS.py --config configs/atlasnet.yaml --backend frequentist
+./scripts/docker_shell.sh python statistics/fit_lmm_rendered-vs-RDS.py --config configs/atlasnet.yaml --backend bayesian
 ```
 
 By default, outputs are written to
