@@ -144,7 +144,7 @@ decoded_feature:
       - {name: EarlyVC, select: hcp180_EarlyVC}
       # ...
     label_key: stimulus_name
-    exclude_labels:
+    exclude_labels: []
   features:
     paths:
       - ../data/features/test-3d-natural-objects/atlasnet

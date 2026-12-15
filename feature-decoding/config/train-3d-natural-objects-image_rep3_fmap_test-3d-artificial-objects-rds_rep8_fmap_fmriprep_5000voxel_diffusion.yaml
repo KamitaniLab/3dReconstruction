@@ -74,6 +74,11 @@ decoded_feature:
       - {name: WholeVC,   select: hcp180_hcpVC}
     label_key: stimulus_name
     exclude_labels:
+      - image_01_cube
+      - image_04_bar-horizontal-2
+      - image_05_sphere
+      - image_06_cylinder
+      - image_11_pyramid
 
   features:
     name: diffusion_point_cloud

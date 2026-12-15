@@ -74,6 +74,30 @@ decoded_feature:
       - {name: WholeVC,   select: hcp180_hcpVC}
     label_key: stimulus_name
     exclude_labels:
+      - image02002_g03_02691156_5793a442744f4bcf7af203abeca5ce86
+      - image02010_g03_02828884_3bbca1223d18e2caad5067eac75a07f7
+      - image02013_g03_02876657_d9aee510fd5e8afb93fb5c975e8de2b7
+      - image02017_g03_02933112_63c195f60442eb5a32cdc35a3ef7141
+      - image02025_g03_02958343_137f67657cdc9da5f985cd98f7d73e9a
+      - image02031_g03_03001627_e6328c1bb6b194f262e682c9809bff14
+      - image02043_g03_03624134_e79481b2fde3a3ab340fbf70397ab69a
+      - image02048_g03_03636649_d6c6665366854e6abec99d5b4657d5b1
+      - image02063_g03_03948459_efb488715a03085b9f433921788191f3
+      - image02067_g03_04090263_b06d8b805dcfd1ebe212dc904164c2e0
+      - image02071_g03_04256520_9840eaff2718fe1214038d588fd1342f
+      - image02075_g03_body_8e908809-f9cf-4a13-b25a-23398423ae8c
+      - image03001_cube
+      - image03002_bar
+      - image03003_bar-horizontal-1
+      - image03004_bar-horizontal-2
+      - image03005_sphere
+      - image03006_cylinder
+      - image03007_cylinder-horizontal-1
+      - image03008_cylinder-horizontal-2
+      - image03009_cone
+      - image03012_pyramid-inv
+      - image03014_bent-cylinder-2
+      - image03017_torus
 
   features:
     name: atlasnet
