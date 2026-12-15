@@ -11,7 +11,7 @@ cd reconstruction/diffusion-point-cloud
 ```
 
 This directory uses [uv](https://docs.astral.sh/uv/) to manage the Python environment.
-For exact reproduction of the released reconstructions, install dependencies from the included `uv.lock`.
+Install dependencies from the included `uv.lock`.
 
 ```bash
 uv sync
@@ -24,6 +24,25 @@ data/models/diffusion_point_cloud/
 ├── ckpt.pt
 └── scaling_factor.npy
 ```
+
+## Feature scaling
+
+Before reconstructing shapes from decoded features, scale the decoded test
+features using the standard deviation estimated from cross-validation predictions.
+
+Complete regular decoder training and feature prediction, then run the
+[cross-validation steps](../../feature-decoding/README.md#cross-validation-for-feature-scaling)
+with `config/cv_train-3d-natural-objects-image_rep3_fmap_fmriprep_5000voxel_diffusion.yaml`
+from `feature-decoding/`.
+
+From `reconstruction/diffusion-point-cloud/`, run
+
+```bash
+uv run feature_scaling.py
+```
+
+For every experiment listed in `feature_scaling.py`, the scaled features are saved under
+`data/decoded-features/{experiment}_scaled_traincvstd/diffusion_point_cloud/`.
 
 ## Usage
 
@@ -56,7 +75,7 @@ true/
 
 ### From decoded features
 
-Input: `data/decoded-features/{experiment}/diffusion_point_cloud/`
+Input: `data/decoded-features/{experiment}_scaled_traincvstd/diffusion_point_cloud/`
 
 Output: `data/reconstruction/diffusion_point_cloud_shape_latent/decoded/{experiment}/{subject}/{roi}/`
 

@@ -13,6 +13,8 @@ from tqdm import tqdm
 from models.autoencoder import AutoEncoder
 from utils.misc import seed_all
 
+from feature_scaling import DECODED_EXPERIMENTS, SCALED_SUFFIX
+
 
 CUDA = 'cuda:0'
 
@@ -96,15 +98,6 @@ if __name__ == '__main__':
         'test-3d-natural-objects',
     ]
 
-    # Decoded features
-    decoded_datasets = [
-        'train-3d-natural-objects_rep3_test-3d-natural-objects_rep8_fmap_fmriprep_5000voxel_fastl2lir_alpha5000',
-        'train-3d-natural-objects_rep3_test-3d-artificial-objects-image_rep8_fmap_fmriprep_5000voxel_fastl2lir_alpha5000',
-        'train-3d-natural-objects_rep3_test-3d-artificial-objects-rds_rep8_fmap_fmriprep_5000voxel_fastl2lir_alpha5000',
-        'train-3d-natural-objects_rep3_test-3d-contour-matched-rds-horizontal-shape-variants_rep8_fmap_fmriprep_5000voxel_fastl2lir_alpha5000',
-        'train-3d-natural-objects_rep3_test-3d-contour-matched-rds-thin-tilt-variants_rep8_fmap_fmriprep_5000voxel_fastl2lir_alpha5000',
-    ]
-
     subjects = ['S1', 'S2', 'S3', 'S4', 'S5']
     rois = ['WholeVC', 'EarlyVC', 'MTVC', 'DorsalVC', 'VentralVC']
 
@@ -138,14 +131,14 @@ if __name__ == '__main__':
         reconstruct_all(recon, features, output_dir, source_layer)
 
     # Reconstruction from decoded features
-    for exp, model, sub, roi in product(decoded_datasets, models, subjects, rois):
+    for exp, model, sub, roi in product(DECODED_EXPERIMENTS, models, subjects, rois):
         model_name   = model['name']
         model_path   = model['path']
         source_layer = model['layer']
 
-        feature_path = os.path.join(data_dir, 'decoded-features', exp, model_name)
+        feature_path = os.path.join(data_dir, 'decoded-features', exp + SCALED_SUFFIX, model_name)
         if not os.path.exists(feature_path):
-            print(f'{feature_path} does not exist. Skipped.')
+            print(f'{feature_path} does not exist. Run `uv run feature_scaling.py` first. Skipped.')
             continue
 
         features = DecodedFeatures(feature_path)
