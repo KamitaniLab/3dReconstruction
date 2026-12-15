@@ -73,7 +73,7 @@ decoded_feature:
       - {name: MTVC,      select: hcp180_MTVC}
       - {name: WholeVC,   select: hcp180_hcpVC}
     label_key: stimulus_name
-    exclude_labels:
+    exclude_labels: []
 
   features:
     name: diffusion_point_cloud
