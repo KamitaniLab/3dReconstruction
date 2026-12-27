@@ -13,16 +13,19 @@ exclusion variants (2 x 2) are all computed:
 A subject x condition with no trial left is dropped. Both models of a comparison are fitted on the
 same rows (the subject x conditions that have a theta_perc).
 
-Models (as in fit_lmm_slope.py: lmerTest, REML, Kenward-Roger; both variables z-scored over the rows
-used and the slope converted back to deg/deg with sd_y / sd_x; 95% CI from emmeans::emtrends):
-  pred ~ perc + (perc | subject)   and   pred ~ stim + (stim | subject)
+Models (lmerTest, REML, Kenward-Roger; both variables z-scored over the rows used and the slope
+converted back to deg/deg with sd_y / sd_x; 95% CI from emmeans::emtrends; uncorrelated random
+intercept and slope per subject, (x || subject), following the 2026-12-16 manuscript change proposal;
+singular fits flagged with lme4::isSingular, default tol 1e-4):
+  pred ~ perc + (perc || subject)   and   pred ~ stim + (stim || subject)
     pooled over the 4 stimuli (main) and per stimulus (sub), Whole VC; pooled per sub-ROI (descriptive)
-  perc ~ stim + (stim | subject)   per stimulus (perception slope, auxiliary)
+  perc ~ stim + (stim || subject)  per stimulus (perception slope, auxiliary)
 Also: per-subject Spearman rho(perc, pred) and rho(stim, pred) over the conditions (Whole VC), and
 per-subject OLS slopes b (perc on stim) and b' (pred on stim) per stimulus.
 
 paper_reproduction.csv: pred ~ stim per stimulus, Whole VC, +-60 excluded, all subjects of
-theta_pred.csv (should equal Table S1: 0.772, 1.113, 1.154, 0.372).
+theta_pred.csv (with the original reconstructions and (x | subject) this equals the submitted
+Table S1: 0.772, 1.113, 1.154, 0.372).
 
 Outputs: outputs/statistics/perceived_slant/analysis1/
   paper_reproduction.csv, slopes_all.csv, spearman_all.csv, subject_slopes_all.csv (all variants)
@@ -54,7 +57,7 @@ ANALYSIS_DIR = Path(__file__).resolve().parents[1]
 REPO_ROOT = ANALYSIS_DIR.parent
 DATA_DIR = REPO_ROOT / "data" / "perceived_slant"
 DEFAULT_OUT = ANALYSIS_DIR / "outputs" / "statistics" / "perceived_slant" / "analysis1"
-FORMULA = "y_z ~ x_z + (x_z | subject)"
+FORMULA = "y_z ~ x_z + (x_z || subject)"
 VARIANTS = [(incl60, curved) for incl60 in (False, True) for curved in (False, True)]
 VAR_NAME = {"perc": "theta_perc", "stim": "theta_stim", "pred": "theta_pred"}
 
